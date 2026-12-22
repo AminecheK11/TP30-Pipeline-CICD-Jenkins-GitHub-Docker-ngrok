@@ -1,5 +1,5 @@
 pipeline {
-    agent any
+    agent { label 'tp30-win' }
     tools { maven 'maven' }
     options { disableConcurrentBuilds(); skipDefaultCheckout() }
     triggers { githubPush() }
@@ -11,7 +11,7 @@ pipeline {
         }
         stage('Build') {
             steps {
-                dir('POV-JAVA') { bat 'mvn -B clean install' }
+                dir('POV-JAVA') { bat 'mvn -B -ntp clean install' }
             }
             post { always { junit 'POV-JAVA/target/surefire-reports/*.xml' } }
         }
@@ -42,3 +42,4 @@ pipeline {
         }
     }
 }
+
